@@ -1,0 +1,283 @@
+<<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Invoice Pakistan PRO</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b1220;
+color:white;
+}
+
+/* LOGIN */
+#loginPage{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:10px;
+}
+
+input{
+width:280px;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#1e293b;
+color:white;
+}
+
+button{
+width:280px;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#22c55e;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* DASHBOARD */
+#dashboard{
+display:none;
+padding:10px;
+}
+
+/* TOP */
+#topBar{
+background:#111827;
+padding:12px;
+text-align:center;
+color:#22c55e;
+font-weight:bold;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+/* MENU */
+#menu{
+display:flex;
+gap:5px;
+flex-wrap:wrap;
+}
+
+#menu button{
+flex:1;
+background:#1e293b;
+color:white;
+}
+
+/* TAB */
+.tab{
+display:none;
+background:#111827;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+}
+
+.active{
+display:block;
+}
+
+/* ITEM */
+.item{
+padding:6px;
+border-bottom:1px solid #333;
+}
+
+/* TOTAL */
+.total{
+color:#facc15;
+font-size:18px;
+}
+
+/* PRINT ONLY BILL */
+@media print {
+body *{
+visibility:hidden;
+}
+
+#printArea, #printArea *{
+visibility:visible;
+}
+
+#printArea{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+}
+
+#menu{
+display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<h2>Easy Invoice Pakistan</h2>
+
+<input id="shop" placeholder="Shop Name">
+<input id="owner" placeholder="Owner Name">
+<input id="phone" placeholder="Phone">
+
+<button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<div id="topBar"></div>
+
+<div id="menu">
+<button onclick="showTab('invoice')">Invoice</button>
+<button onclick="showTab('stock')">Stock</button>
+<button onclick="showTab('report')">Report</button>
+</div>
+
+<!-- INVOICE -->
+<div id="invoice" class="tab active">
+
+<div id="printArea">
+
+<h2>Easy Invoice Pakistan</h2>
+<p id="shopInfo"></p>
+
+<input id="item" placeholder="Item">
+<input id="qty" type="number" placeholder="Qty">
+<input id="price" type="number" placeholder="Price">
+
+<button onclick="addItem()">Add Item</button>
+
+<div id="list"></div>
+
+<h3 class="total" id="total">0</h3>
+
+<p>Thank you for visiting our shop</p>
+
+</div>
+
+<button onclick="printBill()">PRINT BILL</button>
+
+</div>
+
+<!-- STOCK -->
+<div id="stock" class="tab">
+
+<h3>Stock</h3>
+
+<input id="sitem" placeholder="Item">
+<input id="sqty" type="number" placeholder="Qty">
+
+<button onclick="addStock()">Add Stock</button>
+
+<div id="stockList"></div>
+
+</div>
+
+<!-- REPORT -->
+<div id="report" class="tab">
+
+<h3>Report</h3>
+<p id="reportBox">No data</p>
+
+</div>
+
+</div>
+
+<script>
+
+let items=[];
+let stock={};
+
+function login(){
+
+let shop=document.getElementById("shop").value;
+let owner=document.getElementById("owner").value;
+let phone=document.getElementById("phone").value;
+
+if(!shop||!owner||!phone){
+alert("Fill all fields");
+return;
+}
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("topBar").innerText=
+shop+" | "+owner+" | "+phone;
+
+document.getElementById("shopInfo").innerText=
+"Shop: "+shop+" | Owner: "+owner+" | Phone: "+phone;
+}
+
+function showTab(id){
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function addItem(){
+
+let item=document.getElementById("item").value;
+let qty=+document.getElementById("qty").value;
+let price=+document.getElementById("price").value;
+
+if(!item||qty<=0||price<=0)return;
+
+items.push({item,qty,price,total:qty*price});
+
+render();
+}
+
+function render(){
+
+let html="";
+let sum=0;
+
+items.forEach(i=>{
+sum+=i.total;
+html+=`<div class="item">${i.item} | ${i.qty} x ${i.price} = ${i.total}</div>`;
+});
+
+document.getElementById("list").innerHTML=html;
+document.getElementById("total").innerText=sum;
+
+document.getElementById("reportBox").innerText=
+"Total Sales: "+sum;
+}
+
+function addStock(){
+
+let item=document.getElementById("sitem").value;
+let qty=+document.getElementById("sqty").value;
+
+if(!item||qty<=0)return;
+
+stock[item]=(stock[item]||0)+qty;
+
+let html="";
+for(let k in stock){
+html+=`<div class="item">${k} = ${stock[k]}</div>`;
+}
+
+document.getElementById("stockList").innerHTML=html;
+}
+
+function printBill(){
+window.print();
+}
+
+</script>
+
+</body>
+</html>

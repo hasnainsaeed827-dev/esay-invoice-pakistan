@@ -1,0 +1,118 @@
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0f172a;
+color:white;
+}
+
+/* LOGIN */
+#loginPage{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:10px;
+padding:20px;
+}
+
+input{
+width:280px;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#1e293b;
+color:white;
+outline:none;
+}
+
+button{
+width:280px;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#22c55e;
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#16a34a;
+transform:scale(1.03);
+}
+
+/* DASHBOARD */
+#dashboard{
+display:none;
+padding:10px;
+}
+
+/* TOP BAR */
+#topBar{
+background:#111827;
+padding:12px;
+text-align:center;
+border-radius:10px;
+margin-bottom:10px;
+color:#22c55e;
+font-weight:bold;
+}
+
+/* MENU */
+#menu{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+margin-bottom:10px;
+}
+
+#menu button{
+flex:1;
+min-width:100px;
+background:#1e293b;
+color:white;
+}
+
+/* TAB */
+.tab{
+display:none;
+background:#111827;
+padding:10px;
+border-radius:10px;
+}
+
+.active{
+display:block;
+}
+
+/* ITEM */
+.item{
+padding:6px;
+border-bottom:1px solid #334155;
+}
+
+/* TOTAL */
+.total{
+color:#facc15;
+font-size:18px;
+}
+
+/* PRINT ONLY BILL */
+@media print{
+body *{
+visibility:hidden;
+}
+
+#printArea, #printArea *{
+visibility:visible;
+}
+
+#printArea{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+}
+}
